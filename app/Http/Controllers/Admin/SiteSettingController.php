@@ -35,7 +35,6 @@ class SiteSettingController extends Controller
     public function index()
     {
         $settings = SiteSetting::query()
-            ->get()
             ->pluck('value', 'key')
             ->toArray();
 
@@ -44,10 +43,13 @@ class SiteSettingController extends Controller
 
     public function update(Request $request)
     {
-        $rules = [];
+        $rules = [
+            'settings' => ['required', 'array'],
+        ];
 
         foreach (self::FIELDS as $key => [$group, $max]) {
             $rules["settings.{$key}"] = [
+                'sometimes',
                 'nullable',
                 'string',
                 "max:{$max}",
@@ -55,11 +57,13 @@ class SiteSettingController extends Controller
         }
 
         $rules['settings.default_language'] = [
+            'sometimes',
             'nullable',
             'in:ar,en',
         ];
 
         $rules['settings.contact_email'] = [
+            'sometimes',
             'nullable',
             'email',
             'max:255',
@@ -67,14 +71,20 @@ class SiteSettingController extends Controller
 
         $validated = $request->validate($rules);
 
-        $values = $validated['settings'] ?? [];
+        $values = $validated['settings'];
 
         DB::transaction(function () use ($values) {
-            foreach (self::FIELDS as $key => [$group, $max]) {
+            foreach ($values as $key => $value) {
+                if (!array_key_exists($key, self::FIELDS)) {
+                    continue;
+                }
+
+                [$group] = self::FIELDS[$key];
+
                 SiteSetting::updateOrCreate(
                     ['key' => $key],
                     [
-                        'value' => $values[$key] ?? null,
+                        'value' => $value,
                         'group' => $group,
                     ]
                 );
