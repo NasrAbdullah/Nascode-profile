@@ -1,11 +1,22 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\SkillsController;
+use App\Http\Controllers\ProjectsController;
 
-Route::get('/', function () {
-    return view('pages.home');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
+Route::get('/skills', [SkillsController::class, 'index'])
+    ->name('skills.index');
+Route::get('/projects', [ProjectsController::class, 'index'])
+    ->name('projects.index');
+
+Route::get('/projects/{slug}', [ProjectsController::class, 'show'])
+    ->name('projects.show');
+
+
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])

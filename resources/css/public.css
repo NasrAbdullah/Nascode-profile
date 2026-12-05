@@ -1,5 +1,11 @@
-
 @import 'tailwindcss';
+@import "./sections/about.css";
+@import "./sections/services.css";
+@import "./sections/projects.css";
+@import "./sections/skills.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&display=swap');
+
 
 /* =========================================
    NASCODE - PUBLIC DESIGN SYSTEM
@@ -51,6 +57,9 @@ html[data-theme="light"] {
 
 html {
     scroll-behavior: smooth;
+}
+body {
+    font-family: 'Alexandria', sans-serif;
 }
 
 body.nc-body {

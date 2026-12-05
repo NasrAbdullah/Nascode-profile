@@ -1,0 +1,363 @@
+/* =========================================
+   NASCODE - PREMIUM SERVICES SECTION
+========================================= */
+
+.nc-services-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 115px 0;
+    background:
+        radial-gradient(
+            ellipse at 95% 15%,
+            rgba(37, 99, 235, .10),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 5% 90%,
+            rgba(34, 211, 238, .07),
+            transparent 32%
+        ),
+        var(--nc-bg);
+    border-bottom: 1px solid var(--nc-border);
+}
+
+.nc-services-section::before {
+    content: "NASCODE";
+    position: absolute;
+    z-index: -1;
+    top: 90px;
+    inset-inline-end: -35px;
+    color: var(--nc-text);
+    opacity: .018;
+    font-family: Arial, sans-serif;
+    font-size: clamp(90px, 15vw, 190px);
+    font-weight: 900;
+    letter-spacing: -10px;
+    pointer-events: none;
+}
+
+/* Heading */
+
+.nc-services-heading {
+    margin-bottom: 58px;
+}
+
+.nc-services-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    color: var(--nc-accent);
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.nc-services-eyebrow-line {
+    width: 32px;
+    height: 2px;
+    background: var(--nc-accent);
+    box-shadow: 0 0 12px rgba(34, 211, 238, .5);
+}
+
+.nc-services-heading-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 45px;
+}
+
+.nc-services-heading h2 {
+    margin: 0;
+    color: var(--nc-text);
+    font-size: clamp(34px, 5vw, 55px);
+    font-weight: 850;
+    line-height: 1.35;
+    letter-spacing: -1.5px;
+}
+
+.nc-services-gradient {
+    display: block;
+    background: var(--nc-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.nc-services-heading-content > p {
+    max-width: 390px;
+    margin: 0 0 7px;
+    color: var(--nc-muted);
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+/* Cards Grid */
+
+.nc-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.nc-service-card {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    min-height: 275px;
+    display: flex;
+    flex-direction: column;
+    padding: 27px;
+    overflow: hidden;
+    border: 1px solid var(--nc-border);
+    border-radius: 15px;
+    background: linear-gradient(
+        145deg,
+        var(--nc-surface),
+        var(--nc-bg-secondary)
+    );
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.nc-service-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(34, 211, 238, .45);
+    box-shadow:
+        0 22px 55px rgba(0, 0, 0, .16),
+        0 0 30px rgba(37, 99, 235, .08);
+}
+
+.nc-service-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.nc-service-number {
+    color: var(--nc-muted);
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: .75;
+}
+
+.nc-service-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(34, 211, 238, .23);
+    border-radius: 14px;
+    background: rgba(34, 211, 238, .07);
+    color: var(--nc-accent);
+    font-size: 22px;
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+}
+
+.nc-service-card:hover .nc-service-icon {
+    transform: rotate(-7deg) scale(1.07);
+    background: rgba(34, 211, 238, .13);
+    box-shadow: 0 0 25px rgba(34, 211, 238, .12);
+}
+
+.nc-service-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+
+.nc-service-content h3 {
+    margin: 0 0 13px;
+    color: var(--nc-text);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.nc-service-content p {
+    margin: 0;
+    color: var(--nc-muted);
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.nc-service-card-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid var(--nc-border);
+    color: var(--nc-accent);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.nc-service-arrow {
+    transition: transform .3s ease;
+}
+
+.nc-service-card:hover .nc-service-arrow {
+    transform: translateX(-5px);
+}
+
+html[dir="ltr"] .nc-service-card:hover .nc-service-arrow {
+    transform: translateX(5px);
+}
+
+.nc-service-card-glow {
+    position: absolute;
+    z-index: -1;
+    width: 150px;
+    height: 150px;
+    inset-inline-end: -90px;
+    bottom: -100px;
+    border-radius: 50%;
+    background: var(--nc-primary);
+    filter: blur(65px);
+    opacity: .12;
+    transition: opacity .35s ease;
+}
+
+.nc-service-card:hover .nc-service-card-glow {
+    opacity: .28;
+}
+
+/* Empty State */
+
+.nc-services-empty {
+    padding: 55px 20px;
+    border: 1px dashed var(--nc-border);
+    border-radius: 15px;
+    color: var(--nc-muted);
+    text-align: center;
+}
+
+.nc-services-empty i {
+    margin-bottom: 17px;
+    color: var(--nc-accent);
+    font-size: 32px;
+}
+
+.nc-services-empty p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* Bottom Note */
+
+.nc-services-bottom {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 42px;
+}
+
+.nc-services-bottom-line {
+    width: 38px;
+    height: 1px;
+    background: var(--nc-accent);
+    flex-shrink: 0;
+}
+
+.nc-services-bottom p {
+    margin: 0;
+    color: var(--nc-muted);
+    font-size: 12px;
+}
+
+.nc-services-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-inline-start: auto;
+    color: var(--nc-accent);
+    font-size: 12px;
+    font-weight: 800;
+    transition: gap .25s ease;
+}
+
+.nc-services-contact:hover {
+    gap: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .nc-services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nc-services-heading-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nc-services-heading-content > p {
+        max-width: 570px;
+    }
+}
+
+@media (max-width: 600px) {
+    .nc-services-section {
+        padding: 80px 0;
+    }
+
+    .nc-services-heading {
+        margin-bottom: 38px;
+    }
+
+    .nc-services-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .nc-service-card {
+        min-height: 245px;
+        padding: 23px;
+    }
+
+    .nc-service-card-top {
+        margin-bottom: 24px;
+    }
+
+    .nc-services-bottom {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .nc-services-bottom p {
+        flex: 1;
+    }
+
+    .nc-services-contact {
+        width: 100%;
+        margin-inline-start: 0;
+        padding-inline-start: 55px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nc-service-card,
+    .nc-service-icon,
+    .nc-service-arrow,
+    .nc-services-contact {
+        transition: none;
+    }
+}

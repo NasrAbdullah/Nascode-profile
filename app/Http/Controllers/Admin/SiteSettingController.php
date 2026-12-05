@@ -15,9 +15,20 @@ class SiteSettingController extends Controller
         'site_description' => ['general', 2000],
         'default_language' => ['general', 10],
 
+        // Legacy profile fields
         'owner_name' => ['profile', 255],
         'owner_title' => ['profile', 255],
         'owner_bio' => ['profile', 3000],
+
+        // Arabic profile
+        'owner_name_ar' => ['profile', 255],
+        'owner_title_ar' => ['profile', 255],
+        'owner_bio_ar' => ['profile', 3000],
+
+        // English profile
+        'owner_name_en' => ['profile', 255],
+        'owner_title_en' => ['profile', 255],
+        'owner_bio_en' => ['profile', 3000],
 
         'contact_email' => ['contact', 255],
         'contact_phone' => ['contact', 50],

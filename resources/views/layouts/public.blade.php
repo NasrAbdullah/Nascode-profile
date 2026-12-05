@@ -47,12 +47,17 @@
 
     <div id="nc-site">
 
+        @include('layouts.partials.header')
+
         <main>
             @yield('content')
         </main>
 
+        @include('layouts.partials.footer')
+
     </div>
 
     @stack('scripts')
+
 </body>
 </html>
