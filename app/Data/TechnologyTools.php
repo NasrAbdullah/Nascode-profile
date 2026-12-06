@@ -4,9 +4,10 @@ namespace App\Data;
 
 class TechnologyTools
 {
+    
     public static function all(): array
     {
-        return [
+        $tools = [
             // Development Environment
             [
                 'name_ar' => 'Visual Studio Code',
@@ -187,6 +188,30 @@ class TechnologyTools
                 'description_en' => 'Secure password storage and management.',
             ],
         ];
+
+        // Local SVG logos
+        $logos = [
+            'Visual Studio Code' => 'vscode',
+            'Visual Studio' => 'visualstudio',
+            'Composer' => 'composer',
+            'Vite' => 'vitejs',
+            'Postman' => 'postman',
+            'Kali Linux' => 'kalilinux',
+            'Ubuntu' => 'ubuntu',
+            'Adobe Photoshop' => 'photoshop',
+            'Notion' => 'notion',
+            'Trello' => 'trello',
+        ];
+
+        foreach ($tools as &$tool) {
+            if (isset($logos[$tool['name_en']])) {
+                $tool['logo'] = $logos[$tool['name_en']];
+            }
+        }
+
+        unset($tool);
+
+        return $tools;
     }
 
     public static function featured(): array

@@ -199,10 +199,30 @@
                              data-skills-category="{{ \Illuminate\Support\Str::slug($skill->category ?: 'other') }}">
 
                         <div class="nc-skill-card-top">
-                           <div class="nc-skill-icon"
+                           
+                            <div class="nc-skill-icon"
                                 style="--item-color: {{ $technologyColors[$skill->name_en] ?? '#22D3EE' }}">
-                                <i class="{{ $skill->icon ?: 'fa-solid fa-code' }}"></i>
+
+                                @php
+                                    $skillIconPath = 'assets/icons/skills/' . $skill->slug . '.svg';
+                                    $skillIconFile = public_path($skillIconPath);
+                                @endphp
+
+                                @if(file_exists($skillIconFile))
+                                    <img
+                                        src="{{ asset($skillIconPath) }}"
+                                        alt=""
+                                        aria-hidden="true"
+                                        width="35"
+                                        height="35"
+                                        style="width:33px;height:33px;object-fit:contain"
+                                    >
+                                @else
+                                    <i class="{{ $skill->icon ?: 'fa-solid fa-code' }}" aria-hidden="true"></i>
+                                @endif
+
                             </div>
+
 
                             @if($skill->is_featured)
                                 <span class="nc-skill-featured">
@@ -280,10 +300,25 @@
                                  data-skills-item
                                  data-skills-category="{{ \Illuminate\Support\Str::slug($tool['category']) }}">
 
-                          <div class="nc-tool-icon"
-                                style="--item-color: {{ $technologyColors[$tool['name_en']] ?? '#22D3EE' }}">
-                                <i class="{{ $tool['icon'] }}"></i>
-                            </div>
+                         
+                                <div class="nc-tool-icon"
+                                    style="--item-color: {{ $technologyColors[$tool['name_en']] ?? '#22D3EE' }}">
+
+                                    @if(!empty($tool['logo']) && file_exists(public_path('assets/icons/tools/' . $tool['logo'] . '.svg')))
+                                        <img
+                                            src="{{ asset('assets/icons/tools/' . $tool['logo'] . '.svg') }}"
+                                            alt=""
+                                            aria-hidden="true"
+                                            width="30"
+                                            height="30"
+                                            style="width:30px;height:30px;object-fit:contain"
+                                        >
+                                    @else
+                                        <i class="{{ $tool['icon'] }}" aria-hidden="true"></i>
+                                    @endif
+
+                                </div>
+
 
                             <div class="nc-tool-info">
                                 <h3>{{ $tool['name_en'] }}</h3>
