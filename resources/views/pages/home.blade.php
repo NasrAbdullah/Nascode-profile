@@ -39,6 +39,5 @@
     {{-- ==========================================
          06. CONTACT SECTION
     =========================================== --}}
-    {{-- @include('pages.sections.contact') --}}
-
+     @include('pages.sections.contact')
 @endsection

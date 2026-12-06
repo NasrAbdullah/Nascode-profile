@@ -1,4 +1,4 @@
-
+﻿
 /* =========================================
    NASCODE PUBLIC WEBSITE
    Language & Theme Controller
@@ -24,6 +24,15 @@ document.addEventListener('DOMContentLoaded', () => {
             nav_projects: 'مشاريعنا',
             nav_skills: 'التقنيات',
             nav_contact: 'تواصل معنا',
+
+            footer_tagline: 'نبني حلولاً رقمية تجمع بين الإبداع والجودة والتقنية.',
+            footer_navigation: 'روابط سريعة',
+            footer_social: 'تابعنا',
+            footer_home: 'الرئيسية',
+            footer_projects: 'المشاريع',
+            footer_skills: 'التقنيات',
+            footer_contact: 'تواصل معنا',
+            footer_rights: 'جميع الحقوق محفوظة.',
 
             hero_badge: 'نحو مستقبل رقمي أكثر ذكاءً',
             hero_title: 'نحوّل أفكارك إلى',
@@ -77,6 +86,36 @@ document.addEventListener('DOMContentLoaded', () => {
             projects_empty_description: 'نعمل على تجهيز معرض أعمالنا. ترقبوا مشاريعنا القادمة.',
             projects_bottom_note: 'كل مشروع هو خطوة جديدة نحو الابتكار.',
             projects_contact: 'هل لديك فكرة؟ لنتحدث',
+
+
+            /* CONTACT */
+            contact_eyebrow: '06 / تواصل معنا',
+            contact_heading: 'لديك فكرة؟',
+            contact_highlight: 'لنبنِها معاً.',
+            contact_intro: 'أخبرنا عن مشروعك أو فكرتك، وسنكون سعداء بالتواصل معك.',
+            contact_info_label: 'معلومات التواصل',
+            contact_info_heading: 'دعنا نبدأ محادثة جديدة.',
+            contact_info_description: 'اختر وسيلة التواصل المناسبة لك، أو أرسل رسالتك من النموذج.',
+            contact_email_label: 'البريد الإلكتروني',
+            contact_phone_label: 'الهاتف',
+            contact_whatsapp_label: 'واتساب',
+            contact_location_label: 'الموقع',
+            contact_follow: 'تابعنا عبر',
+            contact_form_label: 'أرسل رسالة',
+            contact_form_heading: 'أخبرنا عن فكرتك.',
+            contact_success: 'تم إرسال رسالتك بنجاح. شكراً لتواصلك معنا!',
+            contact_validation_error: 'يرجى مراجعة البيانات المدخلة والمحاولة مرة أخرى.',
+            contact_name: 'الاسم الكامل',
+            contact_email: 'البريد الإلكتروني',
+            contact_subject: 'موضوع الرسالة',
+            contact_message: 'تفاصيل الرسالة',
+            contact_name_placeholder: 'اكتب اسمك',
+            contact_email_placeholder: 'example@email.com',
+            contact_subject_placeholder: 'ما موضوع رسالتك؟',
+            contact_message_placeholder: 'اكتب تفاصيل فكرتك هنا...',
+            contact_submit: 'إرسال الرسالة',
+            contact_privacy: 'بياناتك تستخدم للرد على رسالتك فقط.',
+
         },
 
         en: {
@@ -86,6 +125,15 @@ document.addEventListener('DOMContentLoaded', () => {
             nav_projects: 'Projects',
             nav_skills: 'Technologies',
             nav_contact: 'Contact',
+
+            footer_tagline: 'Building digital solutions where creativity meets quality and technology.',
+            footer_navigation: 'Quick Links',
+            footer_social: 'Follow Us',
+            footer_home: 'Home',
+            footer_projects: 'Projects',
+            footer_skills: 'Technologies',
+            footer_contact: 'Contact',
+            footer_rights: 'All rights reserved.',
 
             hero_badge: 'Building a Smarter Digital Future',
             hero_title: 'Turning Your Ideas Into',
@@ -141,6 +189,36 @@ document.addEventListener('DOMContentLoaded', () => {
             projects_empty_description: 'We are preparing our portfolio. Stay tuned for upcoming projects.',
             projects_bottom_note: 'Every project is another step toward innovation.',
             projects_contact: 'Have an idea? Let’s talk',
+
+
+            /* CONTACT */
+            contact_eyebrow: '06 / CONTACT',
+            contact_heading: 'Have an idea?',
+            contact_highlight: 'Let’s build it together.',
+            contact_intro: 'Tell us about your project or idea. We would be happy to hear from you.',
+            contact_info_label: 'CONTACT INFORMATION',
+            contact_info_heading: 'Let’s start a new conversation.',
+            contact_info_description: 'Choose your preferred contact method or send us a message using the form.',
+            contact_email_label: 'Email Address',
+            contact_phone_label: 'Phone',
+            contact_whatsapp_label: 'WhatsApp',
+            contact_location_label: 'Location',
+            contact_follow: 'FOLLOW US',
+            contact_form_label: 'SEND A MESSAGE',
+            contact_form_heading: 'Tell us about your idea.',
+            contact_success: 'Your message has been sent successfully. Thank you for reaching out!',
+            contact_validation_error: 'Please review the information you entered and try again.',
+            contact_name: 'Full Name',
+            contact_email: 'Email Address',
+            contact_subject: 'Subject',
+            contact_message: 'Message Details',
+            contact_name_placeholder: 'Enter your name',
+            contact_email_placeholder: 'example@email.com',
+            contact_subject_placeholder: 'What is your message about?',
+            contact_message_placeholder: 'Tell us about your idea...',
+            contact_submit: 'Send Message',
+            contact_privacy: 'Your information is only used to respond to your message.',
+
         }
     };
 
@@ -242,6 +320,16 @@ document.addEventListener('DOMContentLoaded', () => {
             element.textContent = statusLabels[currentLanguage][status] || status;
         });
 
+        // Translate input placeholders
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+            const key = element.dataset.i18nPlaceholder;
+            const translation = translations[currentLanguage][key];
+
+            if (translation !== undefined) {
+                element.placeholder = translation;
+            }
+        });
+
         // Update language button
         if (languageButton) {
             languageButton.textContent =
@@ -327,21 +415,65 @@ document.addEventListener('DOMContentLoaded', () => {
        MOBILE NAVIGATION
     ========================================= */
 
-    menuButton?.addEventListener('click', () => {
-        const isOpen = navigation?.classList.toggle('is-open');
+    function closeMobileMenu() {
+        if (!navigation || !menuButton) return;
+
+        navigation.classList.remove('is-open');
+
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute(
+            'aria-label',
+            root.lang === 'ar' ? 'فتح القائمة' : 'Open menu'
+        );
+
+        menuButton.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    }
+
+    function toggleMobileMenu() {
+        if (!navigation || !menuButton) return;
+
+        const isOpen = navigation.classList.toggle('is-open');
+
+        menuButton.setAttribute('aria-expanded', String(isOpen));
 
         menuButton.setAttribute(
-            'aria-expanded',
-            String(Boolean(isOpen))
+            'aria-label',
+            isOpen
+                ? (root.lang === 'ar' ? 'إغلاق القائمة' : 'Close menu')
+                : (root.lang === 'ar' ? 'فتح القائمة' : 'Open menu')
         );
-    });
+
+        menuButton.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+            : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    }
+
+    menuButton?.addEventListener('click', toggleMobileMenu);
 
     navigation?.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navigation.classList.remove('is-open');
+        link.addEventListener('click', closeMobileMenu);
+    });
 
-            menuButton?.setAttribute('aria-expanded', 'false');
-        });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            closeMobileMenu();
+        }
+    });
+
+    document.addEventListener('click', event => {
+        if (
+            navigation?.classList.contains('is-open') &&
+            !navigation.contains(event.target) &&
+            !menuButton?.contains(event.target)
+        ) {
+            closeMobileMenu();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 760) {
+            closeMobileMenu();
+        }
     });
     /* =========================================
         PROJECT CATEGORY FILTERS
@@ -387,3 +519,4 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 });
+

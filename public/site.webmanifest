@@ -1,0 +1,14 @@
+{
+  "name": "NASCODE",
+  "short_name": "NASCODE",
+  "icons": [
+    {
+      "src": "/assets/images/brand/nascode-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#071329",
+  "background_color": "#071329",
+  "display": "standalone"
+}

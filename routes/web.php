@@ -5,17 +5,29 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\SkillsController;
 use App\Http\Controllers\ProjectsController;
+use App\Http\Controllers\ContactController;
+
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
+
 Route::get('/skills', [SkillsController::class, 'index'])
     ->name('skills.index');
+
 Route::get('/projects', [ProjectsController::class, 'index'])
     ->name('projects.index');
 
 Route::get('/projects/{slug}', [ProjectsController::class, 'show'])
     ->name('projects.show');
 
+
+
+    Route::get('/contact', [ContactController::class, 'show'])
+    ->name('contact');
+
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:5,10')
+    ->name('contact.store');
 
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
