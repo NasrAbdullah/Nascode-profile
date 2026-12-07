@@ -1,3 +1,4 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&display=swap');
 @import 'tailwindcss';
 @import "./sections/about.css";
 @import "./sections/services.css";
@@ -5,7 +6,8 @@
 @import "./sections/skills.css";
 @import "./sections/contact.css";
 @import "./sections/contact-page.css";
-@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&display=swap');
+@import "./sections/errors.css";
+
 
 
 /* =========================================
@@ -1468,3 +1470,5 @@ button {
         font-size: 17px;
     }
 }
+
+
