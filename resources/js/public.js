@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_contact: 'تواصل معنا',
             footer_rights: 'جميع الحقوق محفوظة.',
 
+            hero_note: 'نصمم. نطوّر. نبتكر.',
             hero_badge: 'نحو مستقبل رقمي أكثر ذكاءً',
             hero_title: 'نحوّل أفكارك إلى',
             hero_highlight: 'حلول رقمية استثنائية',
@@ -116,6 +117,10 @@ document.addEventListener('DOMContentLoaded', () => {
             contact_submit: 'إرسال الرسالة',
             contact_privacy: 'بياناتك تستخدم للرد على رسالتك فقط.',
 
+            contact_hero_line1: 'لِنَبْنِ',
+            contact_hero_line2: 'شَيْئًا',
+            contact_hero_line3: 'عَظِيمًا.',
+
         },
 
         en: {
@@ -135,6 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_contact: 'Contact',
             footer_rights: 'All rights reserved.',
 
+            hero_note: 'DESIGN. DEVELOP. INNOVATE.',
             hero_badge: 'Building a Smarter Digital Future',
             hero_title: 'Turning Your Ideas Into',
             hero_highlight: 'Exceptional Digital Solutions',
@@ -218,6 +224,10 @@ document.addEventListener('DOMContentLoaded', () => {
             contact_message_placeholder: 'Tell us about your idea...',
             contact_submit: 'Send Message',
             contact_privacy: 'Your information is only used to respond to your message.',
+
+            contact_hero_line1: "LET'S BUILD",
+            contact_hero_line2: 'SOMETHING',
+            contact_hero_line3: 'GREAT.',
 
         }
     };
