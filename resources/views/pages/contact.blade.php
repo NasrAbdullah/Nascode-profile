@@ -166,7 +166,14 @@
                         </span>
                     </div>
                 @endif
-
+                @if(session('contact_saved_email_failed'))
+                    <div class="nc-contact-alert nc-contact-alert--error" role="alert">
+                        <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                        <span data-i18n="contact_saved_email_failed">
+                            تم حفظ رسالتك، لكن تعذّر إرسال إشعار البريد حالياً. يمكنك الاطمئنان إلى أن رسالتك محفوظة لدينا.
+                        </span>
+                    </div>
+                @endif
                 @if($errors->any())
                     <div class="nc-contact-alert nc-contact-alert--error" role="alert">
                         <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>

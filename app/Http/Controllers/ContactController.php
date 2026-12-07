@@ -2,10 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactMessageReceived;
 use App\Models\Message;
 use App\Models\SiteSetting;
 use App\Models\SocialLink;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use RuntimeException;
+use Throwable;
 
 class ContactController extends Controller
 {
@@ -31,7 +36,7 @@ class ContactController extends Controller
     }
 
     /**
-     * Store a new contact message.
+     * Store a new contact message and send an email notification.
      */
     public function store(Request $request)
     {
@@ -43,7 +48,8 @@ class ContactController extends Controller
             'company_website' => ['prohibited'],
         ]);
 
-        Message::create([
+        // Save the message before attempting email delivery.
+        $contactMessage = Message::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'subject' => $validated['subject'],
@@ -51,8 +57,32 @@ class ContactController extends Controller
             'is_read' => false,
         ]);
 
-        return redirect()
-            ->back()
-            ->with('contact_success', true);
+        try {
+            $receiver = config('mail.receiver');
+
+            if (!is_string($receiver) || trim($receiver) === '') {
+                throw new RuntimeException(
+                    'Contact receiver email is not configured.'
+                );
+            }
+
+            Mail::to($receiver)->send(
+                new ContactMessageReceived($contactMessage)
+            );
+
+            return redirect()
+                ->back()
+                ->with('contact_success', true);
+
+        } catch (Throwable $exception) {
+            Log::error('Contact notification email failed.', [
+                'contact_message_id' => $contactMessage->id,
+                'exception' => get_class($exception),
+            ]);
+
+            return redirect()
+                ->back()
+                ->with('contact_saved_email_failed', true);
+        }
     }
 }

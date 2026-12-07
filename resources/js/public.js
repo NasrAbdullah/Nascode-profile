@@ -105,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
             contact_form_label: 'أرسل رسالة',
             contact_form_heading: 'أخبرنا عن فكرتك.',
             contact_success: 'تم إرسال رسالتك بنجاح. شكراً لتواصلك معنا!',
+            
             contact_validation_error: 'يرجى مراجعة البيانات المدخلة والمحاولة مرة أخرى.',
             contact_name: 'الاسم الكامل',
             contact_email: 'البريد الإلكتروني',
@@ -213,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
             contact_form_label: 'SEND A MESSAGE',
             contact_form_heading: 'Tell us about your idea.',
             contact_success: 'Your message has been sent successfully. Thank you for reaching out!',
+            contact_saved_email_failed: 'Your message was saved, but the email notification could not be sent. Your message is safely stored.',
             contact_validation_error: 'Please review the information you entered and try again.',
             contact_name: 'Full Name',
             contact_email: 'Email Address',
