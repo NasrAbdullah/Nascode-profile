@@ -13,8 +13,11 @@ export default defineConfig({
                 'resources/css/public.css',
                 'resources/js/public.js',
 
+                
+
                 // Projects pages
                 'resources/css/pages/projects.css',
+                'resources/css/pages/project-details.css',
                 'resources/js/pages/projects.js',
             ],
             refresh: true,

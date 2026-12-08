@@ -2,7 +2,10 @@
 @extends('layouts.public')
 
 @push('styles')
-    @vite('resources/css/pages/projects.css')
+    @vite([
+        'resources/css/pages/projects.css',
+        'resources/css/pages/project-details.css',
+    ])  
 @endpush
 
 @push('scripts')
