@@ -14,9 +14,6 @@ use Throwable;
 
 class ContactController extends Controller
 {
-    /**
-     * Display the contact page.
-     */
     public function show()
     {
         $settings = SiteSetting::query()
@@ -35,9 +32,6 @@ class ContactController extends Controller
         ));
     }
 
-    /**
-     * Store a new contact message and send an email notification.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -48,7 +42,6 @@ class ContactController extends Controller
             'company_website' => ['prohibited'],
         ]);
 
-        // Save the message before attempting email delivery.
         $contactMessage = Message::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
@@ -70,9 +63,16 @@ class ContactController extends Controller
                 new ContactMessageReceived($contactMessage)
             );
 
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'status' => 'sent',
+                ], 200);
+            }
+
             return redirect()
                 ->back()
-                ->with('contact_success', true);
+                ->with('contact_success', true)
+                ->withFragment('contact-form');
 
         } catch (Throwable $exception) {
             Log::error('Contact notification email failed.', [
@@ -80,9 +80,16 @@ class ContactController extends Controller
                 'exception' => get_class($exception),
             ]);
 
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'status' => 'saved_email_failed',
+                ], 202);
+            }
+
             return redirect()
                 ->back()
-                ->with('contact_saved_email_failed', true);
+                ->with('contact_saved_email_failed', true)
+                ->withFragment('contact-form');
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿
+
 /* =========================================
    NASCODE PUBLIC WEBSITE
    Language & Theme Controller
@@ -105,6 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
             contact_form_label: 'أرسل رسالة',
             contact_form_heading: 'أخبرنا عن فكرتك.',
             contact_success: 'تم إرسال رسالتك بنجاح. شكراً لتواصلك معنا!',
+            contact_saved_email_failed: 'تم حفظ رسالتك، لكن تعذّر إرسال إشعار البريد حالياً. رسالتك محفوظة لدينا.',
+            contact_sending: 'جارٍ إرسال الرسالة...',
+            contact_network_error: 'تعذر الاتصال بالخادم. لم نتمكن من تأكيد وصول رسالتك.',
+            contact_send_error: 'حدث خطأ أثناء معالجة الرسالة. لم نتمكن من تأكيد إرسالها.',
             
             contact_validation_error: 'يرجى مراجعة البيانات المدخلة والمحاولة مرة أخرى.',
             contact_name: 'الاسم الكامل',
@@ -214,6 +218,9 @@ document.addEventListener('DOMContentLoaded', () => {
             contact_form_label: 'SEND A MESSAGE',
             contact_form_heading: 'Tell us about your idea.',
             contact_success: 'Your message has been sent successfully. Thank you for reaching out!',
+            contact_sending: 'Sending your message...',
+            contact_network_error: 'Could not connect to the server. We could not confirm that your message was received.',
+            contact_send_error: 'An error occurred while processing your message. We could not confirm its submission.',
             contact_saved_email_failed: 'Your message was saved, but the email notification could not be sent. Your message is safely stored.',
             contact_validation_error: 'Please review the information you entered and try again.',
             contact_name: 'Full Name',
@@ -388,8 +395,156 @@ document.addEventListener('DOMContentLoaded', () => {
             currentTheme
         );
     }
+/* =========================================
+   CONTACT FORMS - SHARED AJAX SUBMISSION
+========================================= */
 
-    /* =========================================
+const contactForms = document.querySelectorAll(
+    'form.nc-contact-form, form.nc-contact__form'
+);
+
+contactForms.forEach((contactForm) => {
+    const submitButton = contactForm.querySelector('[type="submit"]');
+
+    if (!submitButton) return;
+
+    const submitLabel = submitButton.querySelector(
+        '[data-i18n="contact_submit"]'
+    );
+
+    const isHomeForm = contactForm.classList.contains('nc-contact__form');
+
+    const alertBaseClass = isHomeForm
+        ? 'nc-contact__alert'
+        : 'nc-contact-alert';
+
+    const feedback = document.createElement('div');
+    feedback.setAttribute('aria-live', 'polite');
+    feedback.setAttribute('aria-atomic', 'true');
+
+    contactForm.insertAdjacentElement('beforebegin', feedback);
+
+    function showContactFeedback(type, key) {
+        const language = root.lang === 'en' ? 'en' : 'ar';
+
+        const states = {
+            sent: {
+                icon: 'fa-circle-check',
+                modifier: isHomeForm ? '--success' : '--success'
+            },
+            saved_email_failed: {
+                icon: 'fa-circle-exclamation',
+                modifier: isHomeForm ? '--error' : '--error'
+            },
+            error: {
+                icon: 'fa-circle-exclamation',
+                modifier: isHomeForm ? '--error' : '--error'
+            }
+        };
+
+        const state = states[type] || states.error;
+
+        const alert = document.createElement('div');
+        alert.className = `${alertBaseClass} ${alertBaseClass}${state.modifier}`;
+
+        alert.setAttribute(
+            'role',
+            type === 'sent' ? 'status' : 'alert'
+        );
+
+        const icon = document.createElement('i');
+        icon.className = `fa-solid ${state.icon}`;
+        icon.setAttribute('aria-hidden', 'true');
+
+        const message = document.createElement('span');
+        message.dataset.i18n = key;
+        message.textContent =
+            translations[language][key] || '';
+
+        alert.append(icon, message);
+        feedback.replaceChildren(alert);
+    }
+
+    contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        if (submitButton.disabled) return;
+
+        submitButton.disabled = true;
+        feedback.replaceChildren();
+
+        if (submitLabel) {
+            submitLabel.textContent =
+                translations[root.lang]?.contact_sending || 'Sending...';
+        }
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+
+            const data = await response.json().catch(() => null);
+
+            if (
+                response.status === 202 &&
+                data?.status === 'saved_email_failed'
+            ) {
+                showContactFeedback(
+                    'saved_email_failed',
+                    'contact_saved_email_failed'
+                );
+
+                contactForm.reset();
+                return;
+            }
+
+            if (response.ok && data?.status === 'sent') {
+                showContactFeedback('sent', 'contact_success');
+                contactForm.reset();
+                return;
+            }
+
+            if (response.status === 422) {
+                showContactFeedback(
+                    'error',
+                    'contact_validation_error'
+                );
+
+                const firstError = Object.keys(data?.errors || {})[0];
+                const field = firstError
+                    ? contactForm.elements.namedItem(firstError)
+                    : null;
+
+                if (field && typeof field.focus === 'function') {
+                    field.focus();
+                }
+
+                return;
+            }
+
+            showContactFeedback('error', 'contact_send_error');
+
+        } catch (error) {
+            console.error('Contact form submission failed:', error);
+
+            showContactFeedback('error', 'contact_network_error');
+
+        } finally {
+            submitButton.disabled = false;
+
+            if (submitLabel) {
+                submitLabel.textContent =
+                    translations[root.lang]?.contact_submit || 'Send message';
+            }
+        }
+    });
+});
+/* =========================================
        INITIAL SETTINGS
     ========================================= */
 

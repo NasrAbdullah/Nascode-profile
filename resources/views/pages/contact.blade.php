@@ -1,4 +1,4 @@
-@extends('layouts.public')
+﻿@extends('layouts.public')
 
 @section('title', 'Contact | NASCODE')
 
@@ -183,7 +183,7 @@
                     </div>
                 @endif
 
-                <form class="nc-contact-form" action="{{ route('contact.store') }}" method="POST">
+                <form id="contact-form" class="nc-contact-form" action="{{ route('contact.store') }}" method="POST">
                     @csrf
 
                     {{-- Honeypot --}}
