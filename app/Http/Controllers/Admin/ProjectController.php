@@ -148,16 +148,22 @@ class ProjectController extends Controller
         $project->is_published = $request->boolean('is_published');
         $project->sort_order = $validated['sort_order'] ?? 0;
 
-        if ($request->hasFile('image')) {
-            if ($project->image) {
-                Storage::disk('public')->delete($project->image);
-            }
+        $oldImage = $project->image;
 
-            $project->image = $request->file('image')
+        if ($request->hasFile('image')) {
+            $newPath = $request->file('image')
                 ->store('projects', 'public');
+
+            if ($newPath) {
+                $project->image = $newPath;
+            }
         }
 
         $project->save();
+
+        if ($request->hasFile('image') && $oldImage && $oldImage !== $project->image) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         $project->skills()->sync($validated['skills'] ?? []);
 

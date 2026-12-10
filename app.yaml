@@ -1,0 +1,9 @@
+kind: wasmer.io/App.v0
+name: Nascode
+owner: nasrabdullah
+package: .
+app_id: da_KWgIvtQUopEO
+
+volumes:
+  - name: nascode-media
+    mount: /app/storage/app/public
