@@ -7,3 +7,6 @@ app_id: da_KWgIvtQUopEO
 volumes:
   - name: nascode-media
     mount: /app/storage/app/public
+
+  - name: nascode-media
+    mount: /app/public/storage
