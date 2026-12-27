@@ -202,7 +202,7 @@
                         <div class="nc-project-image">
                             @if($project->image)
                                 <img
-                                    src="{{ asset('storage/' . $project->image) }}"
+                                    src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->image) }}"
                                     alt="{{ $project->title_en ?? $project->title_ar }}"
                                     loading="lazy"
                                 >

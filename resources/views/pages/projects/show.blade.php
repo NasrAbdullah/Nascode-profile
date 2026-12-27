@@ -120,7 +120,7 @@
             <div class="ncp-detail-visual">
                 @if ($project->image)
                     <img
-                        src="{{ \Illuminate\Support\Facades\Storage::url($project->image) }}"
+                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->image) }}"
                         alt="{{ $project->title_en }}"
                     >
                 @else
@@ -306,7 +306,7 @@
                                class="ncp-project-image">
                                 @if ($relatedProject->image)
                                     <img
-                                        src="{{ \Illuminate\Support\Facades\Storage::url($relatedProject->image) }}"
+                                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($relatedProject->image) }}"
                                         alt="{{ $relatedProject->title_en }}"
                                         loading="lazy"
                                     >

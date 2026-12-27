@@ -4,6 +4,20 @@ owner: nasrabdullah
 package: .
 app_id: da_KWgIvtQUopEO
 
+domains:
+  - nasrcode.wasmer.app
+
+env:
+  APP_URL: "https://nasrcode.wasmer.app"
+  PUBLIC_STORAGE_URL: "https://w5hniltlvjpx.id.wasmer.app/storage"
+
+capabilities:
+  cdn_cache:
+    enabled: true
+
+scaling:
+  mode: single_concurrency
+
 volumes:
   - name: nascode-media
     mount: /app/storage/app/public

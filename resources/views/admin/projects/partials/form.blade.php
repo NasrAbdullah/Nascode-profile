@@ -149,7 +149,7 @@
                         <img
                             id="projectImagePreview"
                             class="project-image-preview"
-                            src="{{ $project->image ? asset('storage/' . $project->image) : '' }}"
+                            src="{{ $project->image ? \Illuminate\Support\Facades\Storage::disk('public')->url($project->image) : '' }}"
                             alt="Project image preview"
                             style="{{ $project->image ? 'display:block' : 'display:none' }}"
                         >

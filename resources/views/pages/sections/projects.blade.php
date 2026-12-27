@@ -85,7 +85,7 @@
                 <div class="nc-featured-visual">
                     @if($featuredProject->image)
                         <img
-                            src="{{ asset('storage/' . $featuredProject->image) }}"
+                            src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($featuredProject->image) }}"
                             alt="{{ $featuredProject->title_en }}"
                             loading="lazy"
                         >
@@ -185,7 +185,7 @@
                         <div class="nc-project-card-visual">
                             @if($project->image)
                                 <img
-                                    src="{{ asset('storage/' . $project->image) }}"
+                                    src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->image) }}"
                                     alt="{{ $project->title_en }}"
                                     loading="lazy"
                                 >

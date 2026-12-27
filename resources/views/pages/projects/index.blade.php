@@ -174,7 +174,7 @@
                     <div class="ncp-featured-visual">
                         @if ($featuredProject->image)
                             <img
-                                src="{{ \Illuminate\Support\Facades\Storage::url($featuredProject->image) }}"
+                                src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($featuredProject->image) }}"
                                 alt="{{ $featuredProject->title_ar }}"
                                 loading="lazy"
                             >
@@ -333,7 +333,7 @@
 
                                 @if ($project->image)
                                     <img
-                                        src="{{ \Illuminate\Support\Facades\Storage::url($project->image) }}"
+                                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->image) }}"
                                         alt="{{ $project->title_ar }}"
                                         loading="lazy"
                                     >
