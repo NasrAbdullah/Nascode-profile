@@ -11,7 +11,7 @@ class ProjectsPageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_projects_archive_only_shows_published_projects(): void
+    public function test_projects_archive_shows_published_and_unpublished_projects(): void
     {
         $category = Category::create([
             'name_ar' => 'تصميم',
@@ -43,10 +43,10 @@ class ProjectsPageTest extends TestCase
         $this->get('/projects')
             ->assertOk()
             ->assertSee('مشروع منشور')
-            ->assertDontSee('مسودة مشروع');
+            ->assertSee('مسودة مشروع');
     }
 
-    public function test_unpublished_project_details_are_not_public(): void
+    public function test_unpublished_project_details_are_public(): void
     {
         Project::create([
             'title_ar' => 'مسودة مشروع',
@@ -58,6 +58,7 @@ class ProjectsPageTest extends TestCase
         ]);
 
         $this->get('/projects/draft-project')
-            ->assertNotFound();
+            ->assertOk()
+            ->assertSee('مسودة مشروع');
     }
 }

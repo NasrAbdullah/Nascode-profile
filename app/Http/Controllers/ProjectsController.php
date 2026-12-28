@@ -17,10 +17,8 @@ class ProjectsController extends Controller
         // Get active categories that contain projects.
         $categories = Category::query()
             ->where('is_active', true)
-            ->whereHas('projects', fn ($query) => $query->where('is_published', true))
-            ->withCount([
-                'projects' => fn ($query) => $query->where('is_published', true),
-            ])
+            ->whereHas('projects')
+            ->withCount('projects')
             ->orderBy('name_en')
             ->get();
 
@@ -46,7 +44,6 @@ class ProjectsController extends Controller
 
         if (! $categorySlug) {
             $featuredCandidate = Project::query()
-                ->where('is_published', true)
                 ->where('is_featured', true)
                 ->orderBy('sort_order')
                 ->orderBy('id')
@@ -61,7 +58,6 @@ class ProjectsController extends Controller
             : null;
 
         $projectsQuery = Project::query()
-            ->where('is_published', true)
             ->with(['category', 'skills'])
             ->when($categorySlug, function ($query) use ($categorySlug) {
                 $query->whereHas('category', function ($categoryQuery) use ($categorySlug) {
@@ -80,9 +76,7 @@ class ProjectsController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        $totalProjects = Project::query()
-            ->where('is_published', true)
-            ->count();
+        $totalProjects = Project::count();
 
         return view('pages.projects.index', compact(
             'projects',
@@ -100,14 +94,12 @@ class ProjectsController extends Controller
     public function show(string $slug): View
     {
         $project = Project::query()
-            ->where('is_published', true)
             ->where('slug', $slug)
             ->with(['category', 'skills'])
             ->firstOrFail();
 
         // Find other projects from the same category.
         $relatedProjectsQuery = Project::query()
-            ->where('is_published', true)
             ->where('id', '!=', $project->id);
 
         if ($project->category_id) {
