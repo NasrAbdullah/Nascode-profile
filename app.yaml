@@ -1,7 +1,7 @@
 kind: wasmer.io/App.v0
 name: Nascode
 owner: nasrabdullah
-package: .
+package: nasrabdullah/nascode-profile@=0.1.10
 app_id: da_KWgIvtQUopEO
 
 domains:
