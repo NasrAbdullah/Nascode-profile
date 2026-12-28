@@ -86,12 +86,12 @@
         <div class="nc-footer-bottom">
 
             <span>
-                © {{ date('Y') }} NASCODE.
+                © {{ date('Y') }} NASRCODE.
                 <span data-i18n="footer_rights">جميع الحقوق محفوظة.</span>
             </span>
 
             <span class="nc-footer-credit">
-                NASCODE <span aria-hidden="true">•</span> Digital Solutions
+                NASRCODE <span aria-hidden="true">•</span> Digital Solutions
             </span>
 
         </div>
