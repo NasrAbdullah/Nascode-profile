@@ -11,16 +11,16 @@ class ProjectsController extends Controller
 {
     /**
      * Display all projects in the public collection.
-     *
-     * Includes published and unpublished projects.
      */
     public function index(Request $request): View
     {
         // Get active categories that contain projects.
         $categories = Category::query()
             ->where('is_active', true)
-            ->whereHas('projects')
-            ->withCount('projects')
+            ->whereHas('projects', fn ($query) => $query->where('is_published', true))
+            ->withCount([
+                'projects' => fn ($query) => $query->where('is_published', true),
+            ])
             ->orderBy('name_en')
             ->get();
 
@@ -33,7 +33,7 @@ class ProjectsController extends Controller
         );
 
         // Ignore invalid or inactive category slugs.
-        if ($categorySlug && !$currentCategory) {
+        if ($categorySlug && ! $currentCategory) {
             $categorySlug = null;
         }
 
@@ -44,8 +44,9 @@ class ProjectsController extends Controller
         $featuredCandidate = null;
         $featuredProjectId = null;
 
-        if (!$categorySlug) {
+        if (! $categorySlug) {
             $featuredCandidate = Project::query()
+                ->where('is_published', true)
                 ->where('is_featured', true)
                 ->orderBy('sort_order')
                 ->orderBy('id')
@@ -59,12 +60,8 @@ class ProjectsController extends Controller
             ? $featuredCandidate?->load(['category', 'skills'])
             : null;
 
-        /*
-         * Build the projects collection.
-         * Do not filter by is_published:
-         * this page intentionally displays all projects.
-         */
         $projectsQuery = Project::query()
+            ->where('is_published', true)
             ->with(['category', 'skills'])
             ->when($categorySlug, function ($query) use ($categorySlug) {
                 $query->whereHas('category', function ($categoryQuery) use ($categorySlug) {
@@ -83,8 +80,9 @@ class ProjectsController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        // Count all projects, including unpublished projects.
-        $totalProjects = Project::count();
+        $totalProjects = Project::query()
+            ->where('is_published', true)
+            ->count();
 
         return view('pages.projects.index', compact(
             'projects',
@@ -98,18 +96,18 @@ class ProjectsController extends Controller
 
     /**
      * Display project details.
-     *
-     * Includes published and unpublished projects.
      */
     public function show(string $slug): View
     {
         $project = Project::query()
+            ->where('is_published', true)
             ->where('slug', $slug)
             ->with(['category', 'skills'])
             ->firstOrFail();
 
         // Find other projects from the same category.
         $relatedProjectsQuery = Project::query()
+            ->where('is_published', true)
             ->where('id', '!=', $project->id);
 
         if ($project->category_id) {

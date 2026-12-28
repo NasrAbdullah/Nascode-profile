@@ -7,9 +7,9 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    const projectCards = document.querySelectorAll('.ncp-project-card');
+    const projectCards = document.querySelectorAll('.npg-project');
 
     projectCards.forEach((card, index) => {
-        card.style.setProperty('--ncp-card-index', index);
+        card.style.setProperty('--npg-order', index % 8);
     });
 });

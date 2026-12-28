@@ -1,5 +1,7 @@
-
 @extends('layouts.public')
+
+@section('title', 'Projects — NASCODE')
+@section('description', 'A curated index of digital products, experiments, and systems built by NASCODE.')
 
 @push('styles')
     @vite('resources/css/pages/projects.css')
@@ -13,424 +15,290 @@
 @php
     $statusLabels = [
         'completed' => ['ar' => 'مكتمل', 'en' => 'Completed'],
-        'in_progress' => ['ar' => 'قيد التطوير', 'en' => 'In Progress'],
+        'in_progress' => ['ar' => 'قيد التطوير', 'en' => 'In progress'],
         'planned' => ['ar' => 'مخطط له', 'en' => 'Planned'],
     ];
 @endphp
 
-<main class="ncp-page">
-
-    {{-- HERO: NASCODE CREATIVE SPACE --}}
-    <section class="ncp-hero">
-        <div class="ncp-hero-noise"></div>
-        <div class="ncp-hero-glow ncp-hero-glow-one"></div>
-        <div class="ncp-hero-glow ncp-hero-glow-two"></div>
-
-        <div class="ncp-hero-inner">
-
-            <div class="ncp-hero-copy">
-                <div class="ncp-eyebrow">
-                    <span class="ncp-eyebrow-line"></span>
-                    <span data-language-ar="مساحة الإبداع والتطوير"
-                          data-language-en="A SPACE FOR CREATION">
-                        مساحة الإبداع والتطوير
-                    </span>
-                    <span class="ncp-eyebrow-dot"></span>
-                </div>
-
-                <h1 class="ncp-hero-title">
-                    <span data-language-ar="أفكار"
-                          data-language-en="Ideas">
-                        أفكار
-                    </span>
-                    <span class="ncp-title-outline"
-                          data-language-ar="تصبح"
-                          data-language-en="become">
-                        تصبح
-                    </span>
-                    <span class="ncp-title-accent"
-                          data-language-ar="واقعاً."
-                          data-language-en="reality.">
-                        واقعاً.
-                    </span>
-                </h1>
-
-                <p class="ncp-hero-description"
-                   data-language-ar="هنا نعرض مجموعة من المشاريع والتجارب التي بنيناها بشغف، من الفكرة الأولى إلى حلول رقمية تجمع بين الإبداع والتقنية."
-                   data-language-en="A collection of projects and experiments built with passion — from the first idea to digital experiences shaped by creativity and technology.">
-                    هنا نعرض مجموعة من المشاريع والتجارب التي بنيناها بشغف، من الفكرة الأولى إلى حلول رقمية تجمع بين الإبداع والتقنية.
-                </p>
-
-                <div class="ncp-hero-actions">
-                    <a href="#ncp-collection" class="ncp-hero-button">
-                        <span data-language-ar="اكتشف أعمالنا"
-                              data-language-en="Explore our work">
-                            اكتشف أعمالنا
-                        </span>
-                        <i class="fa-solid fa-arrow-down"></i>
-                    </a>
-
-                    <span class="ncp-hero-note">
-                        <span class="ncp-live-dot"></span>
-                        <span data-language-ar="أفكار تتحول إلى تجارب"
-                              data-language-en="Ideas into experiences">
-                            أفكار تتحول إلى تجارب
-                        </span>
-                    </span>
-                </div>
-            </div>
-
-            {{-- KINETIC ORBIT --}}
-            <div class="ncp-hero-art" aria-hidden="true">
-                <div class="ncp-orbit ncp-orbit-outer">
-                    <span class="ncp-orbit-marker"></span>
-                </div>
-
-                <div class="ncp-orbit ncp-orbit-middle">
-                    <span class="ncp-orbit-marker"></span>
-                </div>
-
-                <div class="ncp-orbit ncp-orbit-inner"></div>
-
-                <div class="ncp-orbit-core">
-                    <span class="ncp-core-symbol">N<span>.</span></span>
-                    <span class="ncp-core-caption">NASCODE</span>
-                </div>
-
-                <div class="ncp-floating-chip ncp-chip-code">
-                    <i class="fa-solid fa-code"></i>
-                    <span>BUILD</span>
-                </div>
-
-                <div class="ncp-floating-chip ncp-chip-idea">
-                    <i class="fa-regular fa-lightbulb"></i>
-                    <span>IDEAS</span>
-                </div>
-
-                <div class="ncp-floating-chip ncp-chip-create">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <span>CREATE</span>
-                </div>
-
-                <span class="ncp-art-cross ncp-cross-one">+</span>
-                <span class="ncp-art-cross ncp-cross-two">+</span>
-                <span class="ncp-art-star">✳</span>
-            </div>
-
-            <div class="ncp-hero-bottom">
-                <div class="ncp-hero-index">
-                    <span>01</span>
-                    <span class="ncp-index-line"></span>
-                    <span>04</span>
-                </div>
-
-                <div class="ncp-hero-count">
-                    <strong>{{ $totalProjects }}</strong>
-                    <span data-language-ar="مشروع وتجربة"
-                          data-language-en="PROJECTS & EXPERIMENTS">
-                        مشروع وتجربة
-                    </span>
-                </div>
-
-                <span class="ncp-scroll-hint">
-                    <span data-language-ar="مرر للاستكشاف"
-                          data-language-en="SCROLL TO EXPLORE">
-                        مرر للاستكشاف
-                    </span>
-                    <i class="fa-solid fa-arrow-down-long"></i>
+<div class="npg" aria-labelledby="npg-title">
+    <header class="npg-hero">
+        <div class="npg-shell">
+            <div class="npg-hero__masthead">
+                <span class="npg-micro">
+                    <span class="npg-micro__mark" aria-hidden="true"></span>
+                    NASCODE <span>/</span> DIGITAL WORKS
                 </span>
+                <span class="npg-hero__edition">PORTFOLIO INDEX <span>—</span> 2026</span>
+            </div>
+
+            <div class="npg-hero__grid">
+                <div class="npg-hero__copy">
+                    <p class="npg-eyebrow">
+                        <span>01</span>
+                        <span data-language-ar="مختارات من أعمالنا" data-language-en="A CURATED BODY OF WORK">
+                            مختارات من أعمالنا
+                        </span>
+                    </p>
+
+                    <h1 id="npg-title" class="npg-hero__title">
+                        <span data-language-ar="أفكارٌ تُبنى" data-language-en="Ideas,">أفكارٌ تُبنى</span>
+                        <span class="npg-hero__title-accent" data-language-ar="لتترك أثراً." data-language-en="engineered to matter.">لتترك أثراً.</span>
+                    </h1>
+
+                    <p class="npg-hero__intro"
+                       data-language-ar="من أول سطرٍ في الكود إلى آخر تفصيلة في التجربة؛ هنا نعرض مشاريع تحوّل التحديات إلى منتجات رقمية واضحة، نافعة، ومصممة بعناية."
+                       data-language-en="From the first line of code to the last interaction: a selection of digital products shaped around real problems, thoughtful design, and purposeful engineering.">
+                        من أول سطرٍ في الكود إلى آخر تفصيلة في التجربة؛ هنا نعرض مشاريع تحوّل التحديات إلى منتجات رقمية واضحة، نافعة، ومصممة بعناية.
+                    </p>
+
+                    <a class="npg-button npg-button--primary" href="#npg-archive">
+                        <span data-language-ar="استكشف المعرض" data-language-en="Explore the archive">استكشف المعرض</span>
+                        <span class="npg-button__arrow" aria-hidden="true">↙</span>
+                    </a>
+                </div>
+
+                <div class="npg-orbit" aria-hidden="true">
+                    <div class="npg-orbit__ring npg-orbit__ring--outer"></div>
+                    <div class="npg-orbit__ring npg-orbit__ring--middle"></div>
+                    <div class="npg-orbit__ring npg-orbit__ring--inner"></div>
+                    <span class="npg-orbit__node npg-orbit__node--one"></span>
+                    <span class="npg-orbit__node npg-orbit__node--two"></span>
+                    <span class="npg-orbit__node npg-orbit__node--three"></span>
+                    <div class="npg-orbit__core">
+                        <span>N<span class="npg-orbit__dot">.</span></span>
+                        <small>IDEA → INTERFACE</small>
+                    </div>
+                    <span class="npg-orbit__coordinate npg-orbit__coordinate--one">24° 42′ N</span>
+                    <span class="npg-orbit__coordinate npg-orbit__coordinate--two">DIGITAL / 01</span>
+                    <span class="npg-orbit__cross npg-orbit__cross--one">＋</span>
+                    <span class="npg-orbit__cross npg-orbit__cross--two">＋</span>
+                </div>
+            </div>
+
+            <div class="npg-hero__footer">
+                <div class="npg-hero__stat">
+                    <strong>{{ str_pad((string) $totalProjects, 2, '0', STR_PAD_LEFT) }}</strong>
+                    <span data-language-ar="مشاريع في هذا الفهرس" data-language-en="PROJECTS IN THIS INDEX">مشاريع في هذا الفهرس</span>
+                </div>
+                <p data-language-ar="كل مشروع فصلٌ جديد في رحلة بناء حلول رقمية ذات معنى." data-language-en="Every project is a new chapter in building digital work with meaning.">
+                    كل مشروع فصلٌ جديد في رحلة بناء حلول رقمية ذات معنى.
+                </p>
+                <a class="npg-scroll-cue" href="#npg-featured">
+                    <span data-language-ar="تابع إلى المختارات" data-language-en="SCROLL TO SELECTED WORK">تابع إلى المختارات</span>
+                    <span aria-hidden="true">↓</span>
+                </a>
             </div>
         </div>
-    </section>
+    </header>
 
-
-    {{-- FEATURED PROJECT --}}
     @if ($featuredProject)
-        <section class="ncp-featured-section">
-            <div class="ncp-container">
-
-                <div class="ncp-section-heading">
+        <section class="npg-featured" id="npg-featured" aria-labelledby="npg-featured-title">
+            <div class="npg-shell">
+                <div class="npg-section-head">
                     <div>
-                        <span class="ncp-section-kicker">
-                            <span class="ncp-kicker-dot"></span>
-                            <span data-language-ar="اختيار خاص"
-                                  data-language-en="SELECTED WORK">
-                                اختيار خاص
-                            </span>
-                        </span>
-
-                        <h2 data-language-ar="في الواجهة."
-                            data-language-en="In the spotlight.">
-                            في الواجهة.
+                        <p class="npg-eyebrow">
+                            <span>01 / 02</span>
+                            <span data-language-ar="على الواجهة" data-language-en="IN FOCUS">على الواجهة</span>
+                        </p>
+                        <h2 id="npg-featured-title" data-language-ar="فكرةٌ أخذت شكلها." data-language-en="An idea, made tangible.">
+                            فكرةٌ أخذت شكلها.
                         </h2>
                     </div>
-
-                    <span class="ncp-section-number">01 / FEATURED</span>
+                    <span class="npg-section-head__note">FEATURED PROJECT <i>↗</i></span>
                 </div>
 
-                <a href="{{ route('projects.show', $featuredProject->slug) }}"
-                   class="ncp-featured-card">
-
-                    <div class="ncp-featured-visual">
+                <a class="npg-feature" href="{{ route('projects.show', $featuredProject->slug) }}"
+                   aria-label="{{ $featuredProject->title_ar }} — {{ $featuredProject->title_en }}">
+                    <div class="npg-feature__visual">
                         @if ($featuredProject->image)
-                            <img
-                                src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($featuredProject->image) }}"
-                                alt="{{ $featuredProject->title_ar }}"
-                                loading="lazy"
-                            >
+                            <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($featuredProject->image) }}"
+                                 alt="{{ $featuredProject->title_ar }} — {{ $featuredProject->title_en }}"
+                                 loading="lazy"
+                                 decoding="async">
                         @else
-                            <div class="ncp-image-placeholder">
+                            <div class="npg-art-placeholder" aria-hidden="true">
                                 <span>NC<span>.</span></span>
-                                <i class="fa-solid fa-code"></i>
+                                <small>PROJECT / {{ str_pad((string) $featuredProject->id, 3, '0', STR_PAD_LEFT) }}</small>
                             </div>
                         @endif
-
-                        <div class="ncp-featured-image-shade"></div>
-
-                        <span class="ncp-featured-tag">
-                            <i class="fa-solid fa-sparkles"></i>
-                            <span data-language-ar="المشروع المميز"
-                                  data-language-en="FEATURED PROJECT">
-                                المشروع المميز
-                            </span>
-                        </span>
-
-                        <span class="ncp-featured-open">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </span>
-
-                        <span class="ncp-featured-image-index">N° 01</span>
+                        <span class="npg-feature__frame-label">NASCODE / SELECTED WORK</span>
+                        <span class="npg-feature__frame-number">N° 01</span>
                     </div>
 
-                    <div class="ncp-featured-content">
-                        <div class="ncp-project-meta">
+                    <div class="npg-feature__body">
+                        <div class="npg-project-meta">
                             @if ($featuredProject->category)
-                                <span
-                                    data-language-ar="{{ $featuredProject->category->name_ar }}"
-                                    data-language-en="{{ $featuredProject->category->name_en }}">
+                                <span class="npg-project-meta__category"
+                                      data-language-ar="{{ $featuredProject->category->name_ar }}"
+                                      data-language-en="{{ $featuredProject->category->name_en }}">
                                     {{ $featuredProject->category->name_ar }}
                                 </span>
                             @endif
-
-                            <span class="ncp-meta-divider"></span>
-
-                            <span
-                                data-language-ar="{{ $statusLabels[$featuredProject->status]['ar'] ?? $featuredProject->status }}"
-                                data-language-en="{{ $statusLabels[$featuredProject->status]['en'] ?? $featuredProject->status }}">
-                                {{ $statusLabels[$featuredProject->status]['ar'] ?? $featuredProject->status }}
+                            <span class="npg-project-meta__divider" aria-hidden="true"></span>
+                            <span class="npg-project-meta__status">
+                                <i aria-hidden="true"></i>
+                                <span data-language-ar="{{ $statusLabels[$featuredProject->status]['ar'] ?? $featuredProject->status }}"
+                                      data-language-en="{{ $statusLabels[$featuredProject->status]['en'] ?? $featuredProject->status }}">
+                                    {{ $statusLabels[$featuredProject->status]['ar'] ?? $featuredProject->status }}
+                                </span>
                             </span>
                         </div>
 
-                        <h3
-                            data-project-ar="{{ $featuredProject->title_ar }}"
+                        <h3 data-project-ar="{{ $featuredProject->title_ar }}"
                             data-project-en="{{ $featuredProject->title_en }}">
                             {{ $featuredProject->title_ar }}
                         </h3>
 
-                        <p
-                            data-project-ar="{{ $featuredProject->description_ar }}"
-                            data-project-en="{{ $featuredProject->description_en }}">
+                        <p class="npg-feature__description"
+                           data-project-ar="{{ \Illuminate\Support\Str::limit($featuredProject->description_ar, 180) }}"
+                           data-project-en="{{ \Illuminate\Support\Str::limit($featuredProject->description_en, 180) }}">
                             {{ \Illuminate\Support\Str::limit($featuredProject->description_ar, 180) }}
                         </p>
 
                         @if ($featuredProject->skills->isNotEmpty())
-                            <div class="ncp-tech-list">
-                                @foreach ($featuredProject->skills->take(5) as $skill)
-                                    <span
-                                        data-language-ar="{{ $skill->name_ar }}"
-                                        data-language-en="{{ $skill->name_en }}">
+                            <div class="npg-skills" aria-label="Project technologies">
+                                @foreach ($featuredProject->skills->take(4) as $skill)
+                                    <span data-language-ar="{{ $skill->name_ar }}" data-language-en="{{ $skill->name_en }}">
                                         {{ $skill->name_ar }}
                                     </span>
                                 @endforeach
                             </div>
                         @endif
 
-                        <div class="ncp-featured-footer">
-                            <span data-language-ar="اكتشف تفاصيل المشروع"
-                                  data-language-en="Discover this project">
-                                اكتشف تفاصيل المشروع
-                            </span>
-                            <i class="fa-solid fa-arrow-left"></i>
-                        </div>
+                        <span class="npg-text-link">
+                            <span data-language-ar="اعرف قصة المشروع" data-language-en="Read the case study">اعرف قصة المشروع</span>
+                            <i aria-hidden="true">↗</i>
+                        </span>
                     </div>
+                    <span class="npg-feature__watermark" aria-hidden="true">01</span>
                 </a>
             </div>
         </section>
     @endif
 
-
-    {{-- PROJECT COLLECTION --}}
-    <section class="ncp-collection-section" id="ncp-collection">
-        <div class="ncp-container">
-
-            <div class="ncp-collection-top">
+    <section class="npg-archive" id="npg-archive" aria-labelledby="npg-archive-title">
+        <div class="npg-shell">
+            <div class="npg-archive__heading">
                 <div>
-                    <span class="ncp-section-kicker">
-                        <span class="ncp-kicker-dot"></span>
-                        <span data-language-ar="من الفكرة إلى التنفيذ"
-                              data-language-en="FROM IDEA TO EXECUTION">
-                            من الفكرة إلى التنفيذ
-                        </span>
-                    </span>
-
-                    <h2 data-language-ar="أعمال تستحق أن تُرى."
-                        data-language-en="Made to be seen.">
-                        أعمال تستحق أن تُرى.
+                    <p class="npg-eyebrow">
+                        <span>02 / 02</span>
+                        <span data-language-ar="الأرشيف" data-language-en="THE ARCHIVE">الأرشيف</span>
+                    </p>
+                    <h2 id="npg-archive-title" data-language-ar="من الفكرة إلى الواقع." data-language-en="Built, not just imagined.">
+                        من الفكرة إلى الواقع.
                     </h2>
-
-                    <p data-language-ar="كل مشروع يحمل فكرة، وكل تجربة تضيف شيئاً جديداً إلى الرحلة."
-                       data-language-en="Every project carries an idea. Every experiment adds something new to the journey.">
-                        كل مشروع يحمل فكرة، وكل تجربة تضيف شيئاً جديداً إلى الرحلة.
+                    <p data-language-ar="تصفّح المشاريع حسب المجال، ثم افتح أي مشروع لتكتشف تفاصيل الفكرة والتنفيذ."
+                       data-language-en="Browse by discipline, then open a project to explore the thinking and craft behind it.">
+                        تصفّح المشاريع حسب المجال، ثم افتح أي مشروع لتكتشف تفاصيل الفكرة والتنفيذ.
                     </p>
                 </div>
-
-                <div class="ncp-results-counter">
-                    <strong>{{ $projects->total() }}</strong>
-                    <span data-language-ar="نتيجة"
-                          data-language-en="RESULTS">
-                        نتيجة
-                    </span>
+                <div class="npg-archive__count" aria-label="Projects in this result">
+                    <strong>{{ str_pad((string) $projects->total(), 2, '0', STR_PAD_LEFT) }}</strong>
+                    <span data-language-ar="نتيجة" data-language-en="RESULTS">نتيجة</span>
                 </div>
             </div>
 
-            {{-- FILTERS --}}
-            <nav class="ncp-filters" aria-label="Project categories">
+            <nav class="npg-filters" aria-label="Project categories / تصنيفات المشاريع">
                 <a href="{{ route('projects.index') }}"
-                   class="ncp-filter {{ !$categorySlug ? 'is-active' : '' }}"
+                   class="npg-filter {{ !$categorySlug ? 'is-active' : '' }}"
                    @if (!$categorySlug) aria-current="page" @endif>
-                    <span data-language-ar="جميع الأعمال"
-                          data-language-en="All work">
-                        جميع الأعمال
-                    </span>
-                    <span class="ncp-filter-count">{{ $totalProjects }}</span>
+                    <span data-language-ar="كل الأعمال" data-language-en="All work">كل الأعمال</span>
+                    <small>{{ $totalProjects }}</small>
                 </a>
-
                 @foreach ($categories as $category)
                     <a href="{{ route('projects.index', ['category' => $category->slug]) }}"
-                       class="ncp-filter {{ $categorySlug === $category->slug ? 'is-active' : '' }}"
+                       class="npg-filter {{ $categorySlug === $category->slug ? 'is-active' : '' }}"
                        @if ($categorySlug === $category->slug) aria-current="page" @endif>
-                        <span
-                            data-language-ar="{{ $category->name_ar }}"
-                            data-language-en="{{ $category->name_en }}">
+                        <span data-language-ar="{{ $category->name_ar }}" data-language-en="{{ $category->name_en }}">
                             {{ $category->name_ar }}
                         </span>
+                        <small>{{ $category->projects_count }}</small>
                     </a>
                 @endforeach
             </nav>
 
-            {{-- PROJECT GRID --}}
             @if ($projects->isNotEmpty())
-                <div class="ncp-project-grid">
+                <div class="npg-project-grid">
                     @foreach ($projects as $index => $project)
+                        @php
+                            $projectNumber = $index + 1 + (($projects->currentPage() - 1) * $projects->perPage());
+                        @endphp
                         <article @class([
-                            'ncp-project-card',
-                            'ncp-card-wide' => $index % 5 === 0,
-                            'ncp-card-tall' => $index % 5 === 2,
+                            'npg-project',
+                            'npg-project--large' => $index % 4 === 0 || $index % 4 === 3,
+                            'npg-project--offset' => $index % 4 === 1 || $index % 4 === 2,
                         ])>
-
-                            <a href="{{ route('projects.show', $project->slug) }}"
-                               class="ncp-project-image">
-
+                            <a class="npg-project__visual"
+                               href="{{ route('projects.show', $project->slug) }}"
+                               aria-label="{{ $project->title_ar }} — {{ $project->title_en }}">
                                 @if ($project->image)
-                                    <img
-                                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->image) }}"
-                                        alt="{{ $project->title_ar }}"
-                                        loading="lazy"
-                                    >
+                                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($project->image) }}"
+                                         alt="{{ $project->title_ar }} — {{ $project->title_en }}"
+                                         loading="lazy"
+                                         decoding="async">
                                 @else
-                                    <div class="ncp-image-placeholder">
+                                    <span class="npg-art-placeholder" aria-hidden="true">
                                         <span>NC<span>.</span></span>
-                                        <i class="fa-solid fa-code"></i>
-                                    </div>
-                                @endif
-
-                                <span class="ncp-project-image-shade"></span>
-
-                                <span class="ncp-card-index">
-                                    {{ str_pad($index + 1 + (($projects->currentPage() - 1) * $projects->perPage()), 2, '0', STR_PAD_LEFT) }}
-                                </span>
-
-                                @if ($project->is_featured)
-                                    <span class="ncp-card-featured">
-                                        <i class="fa-solid fa-sparkles"></i>
-                                        <span data-language-ar="مميز"
-                                              data-language-en="FEATURED">
-                                            مميز
-                                        </span>
+                                        <small>PROJECT / {{ str_pad((string) $projectNumber, 3, '0', STR_PAD_LEFT) }}</small>
                                     </span>
                                 @endif
 
-                                <span class="ncp-card-open">
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </span>
+                                <span class="npg-project__index">/{{ str_pad((string) $projectNumber, 2, '0', STR_PAD_LEFT) }}</span>
+                                @if ($project->is_featured)
+                                    <span class="npg-project__featured">
+                                        <i aria-hidden="true">✦</i>
+                                        <span data-language-ar="مختار" data-language-en="SELECTED">مختار</span>
+                                    </span>
+                                @endif
+                                <span class="npg-project__open" aria-hidden="true">↗</span>
                             </a>
 
-                            <div class="ncp-project-card-body">
-                                <div class="ncp-project-card-meta">
-                                    @if ($project->category)
-                                        <span
-                                            class="ncp-card-category"
-                                            data-language-ar="{{ $project->category->name_ar }}"
-                                            data-language-en="{{ $project->category->name_en }}">
-                                            {{ $project->category->name_ar }}
-                                        </span>
-                                    @else
-                                        <span class="ncp-card-category"
-                                              data-language-ar="متنوع"
-                                              data-language-en="General">
-                                            متنوع
-                                        </span>
-                                    @endif
-
-                                    <span class="ncp-project-status status-{{ $project->status }}">
-                                        <span class="ncp-status-dot"></span>
-                                        <span
-                                            data-language-ar="{{ $statusLabels[$project->status]['ar'] ?? $project->status }}"
-                                            data-language-en="{{ $statusLabels[$project->status]['en'] ?? $project->status }}">
+                            <div class="npg-project__body">
+                                <div class="npg-project__meta">
+                                    <span class="npg-project__category"
+                                          data-language-ar="{{ $project->category?->name_ar ?? 'متنوع' }}"
+                                          data-language-en="{{ $project->category?->name_en ?? 'General' }}">
+                                        {{ $project->category?->name_ar ?? 'متنوع' }}
+                                    </span>
+                                    <span class="npg-project__status">
+                                        <i aria-hidden="true"></i>
+                                        <span data-language-ar="{{ $statusLabels[$project->status]['ar'] ?? $project->status }}"
+                                              data-language-en="{{ $statusLabels[$project->status]['en'] ?? $project->status }}">
                                             {{ $statusLabels[$project->status]['ar'] ?? $project->status }}
                                         </span>
                                     </span>
                                 </div>
 
                                 <h3>
-                                    <a
-                                        href="{{ route('projects.show', $project->slug) }}"
-                                        data-project-ar="{{ $project->title_ar }}"
-                                        data-project-en="{{ $project->title_en }}">
+                                    <a href="{{ route('projects.show', $project->slug) }}"
+                                       data-project-ar="{{ $project->title_ar }}"
+                                       data-project-en="{{ $project->title_en }}">
                                         {{ $project->title_ar }}
                                     </a>
                                 </h3>
 
-                                <p
-                                    class="ncp-project-excerpt"
-                                    data-project-ar="{{ $project->description_ar }}"
-                                    data-project-en="{{ $project->description_en }}">
-                                    {{ \Illuminate\Support\Str::limit($project->description_ar, 115) }}
+                                <p class="npg-project__description"
+                                   data-project-ar="{{ \Illuminate\Support\Str::limit($project->description_ar, 130) }}"
+                                   data-project-en="{{ \Illuminate\Support\Str::limit($project->description_en, 130) }}">
+                                    {{ \Illuminate\Support\Str::limit($project->description_ar, 130) }}
                                 </p>
 
                                 @if ($project->skills->isNotEmpty())
-                                    <div class="ncp-tech-list">
+                                    <div class="npg-skills">
                                         @foreach ($project->skills->take(3) as $skill)
-                                            <span
-                                                data-language-ar="{{ $skill->name_ar }}"
-                                                data-language-en="{{ $skill->name_en }}">
+                                            <span data-language-ar="{{ $skill->name_ar }}" data-language-en="{{ $skill->name_en }}">
                                                 {{ $skill->name_ar }}
                                             </span>
                                         @endforeach
-
                                         @if ($project->skills->count() > 3)
-                                            <span>+{{ $project->skills->count() - 3 }}</span>
+                                            <span class="npg-skills__more">+{{ $project->skills->count() - 3 }}</span>
                                         @endif
                                     </div>
                                 @endif
 
-                                <a href="{{ route('projects.show', $project->slug) }}"
-                                   class="ncp-card-link">
-                                    <span data-language-ar="استكشف المشروع"
-                                          data-language-en="Explore project">
-                                        استكشف المشروع
-                                    </span>
-                                    <i class="fa-solid fa-arrow-left"></i>
+                                <a class="npg-text-link" href="{{ route('projects.show', $project->slug) }}">
+                                    <span data-language-ar="افتح المشروع" data-language-en="Open project">افتح المشروع</span>
+                                    <i aria-hidden="true">↗</i>
                                 </a>
                             </div>
                         </article>
@@ -438,74 +306,54 @@
                 </div>
 
                 @if ($projects->hasPages())
-                    <div class="ncp-pagination">
+                    <nav class="npg-pagination" aria-label="Project pages">
                         {{ $projects->links() }}
-                    </div>
+                    </nav>
                 @endif
             @else
-                <div class="ncp-empty-state">
-                    <div class="ncp-empty-orbit">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </div>
-
-                    <h3 data-language-ar="لا توجد أعمال هنا بعد"
-                        data-language-en="Nothing here just yet">
-                        لا توجد أعمال هنا بعد
-                    </h3>
-
-                    <p data-language-ar="لم تتم إضافة مشاريع لهذا التصنيف حتى الآن. جرّب تصنيفاً آخر."
-                       data-language-en="No projects have been added to this category yet. Try another category.">
-                        لم تتم إضافة مشاريع لهذا التصنيف حتى الآن. جرّب تصنيفاً آخر.
+                <div class="npg-empty">
+                    <span class="npg-empty__index">00</span>
+                    <p class="npg-eyebrow">
+                        <span data-language-ar="لا توجد نتائج" data-language-en="NO RESULTS">لا توجد نتائج</span>
                     </p>
-
-                    <a href="{{ route('projects.index') }}" class="ncp-hero-button">
-                        <span data-language-ar="عرض جميع الأعمال"
-                              data-language-en="View all work">
-                            عرض جميع الأعمال
-                        </span>
-                        <i class="fa-solid fa-arrow-left"></i>
+                    <h3 data-language-ar="هذا الفصل لم يُكتب بعد." data-language-en="This chapter is still unwritten.">
+                        هذا الفصل لم يُكتب بعد.
+                    </h3>
+                    <p data-language-ar="لا توجد مشاريع ضمن هذا التصنيف الآن. استكشف بقية الأرشيف."
+                       data-language-en="There are no projects in this category yet. Browse the full archive instead.">
+                        لا توجد مشاريع ضمن هذا التصنيف الآن. استكشف بقية الأرشيف.
+                    </p>
+                    <a class="npg-button npg-button--outline" href="{{ route('projects.index') }}">
+                        <span data-language-ar="عرض كل الأعمال" data-language-en="View all work">عرض كل الأعمال</span>
+                        <span class="npg-button__arrow" aria-hidden="true">↗</span>
                     </a>
                 </div>
             @endif
         </div>
     </section>
 
-
-    {{-- CLOSING CTA --}}
-    <section class="ncp-cta-section">
-        <div class="ncp-container">
-            <div class="ncp-cta-card">
-                <div class="ncp-cta-glow"></div>
-                <span class="ncp-cta-symbol">N<span>.</span></span>
-
-                <span class="ncp-section-kicker">
-                    <span class="ncp-kicker-dot"></span>
-                    <span data-language-ar="لديك فكرة؟"
-                          data-language-en="HAVE AN IDEA?">
-                        لديك فكرة؟
-                    </span>
-                </span>
-
-                <h2 data-language-ar="لنصنع شيئاً مختلفاً."
-                    data-language-en="Let's create<br>something different.">
-                    لنصنع شيئاً<br>مختلفاً.
-                </h2>
-
-                <p data-language-ar="كل عمل رائع يبدأ بفكرة. دعنا نحول فكرتك إلى تجربة رقمية تستحق أن تُرى."
-                   data-language-en="Every great work starts with an idea. Let's turn yours into a digital experience worth seeing.">
-                    كل عمل رائع يبدأ بفكرة. دعنا نحول فكرتك إلى تجربة رقمية تستحق أن تُرى.
+    <section class="npg-cta" aria-labelledby="npg-cta-title">
+        <div class="npg-shell">
+            <div class="npg-cta__panel">
+                <span class="npg-cta__index">NEXT / 01</span>
+                <div class="npg-cta__mark" aria-hidden="true">N<span>.</span></div>
+                <p class="npg-eyebrow">
+                    <span class="npg-eyebrow__line"></span>
+                    <span data-language-ar="والآن، دور فكرتك" data-language-en="YOUR IDEA, NEXT">والآن، دور فكرتك</span>
                 </p>
-
-                <a href="{{ route('home') }}#contact" class="ncp-cta-button">
-                    <span data-language-ar="ابدأ محادثة"
-                          data-language-en="Start a conversation">
-                        ابدأ محادثة
-                    </span>
-                    <i class="fa-solid fa-arrow-up-left-from-circle"></i>
+                <h2 id="npg-cta-title" data-language-ar="لنصنع شيئاً يستحق أن يُرى." data-language-en="Let's build something worth seeing.">
+                    لنصنع شيئاً يستحق أن يُرى.
+                </h2>
+                <p data-language-ar="أخبرنا عن الفكرة التي تعمل عليها، ولنبدأ من السؤال الصحيح."
+                   data-language-en="Tell us what you are imagining, and we will start with the right question.">
+                    أخبرنا عن الفكرة التي تعمل عليها، ولنبدأ من السؤال الصحيح.
+                </p>
+                <a class="npg-button npg-button--primary" href="{{ route('home') }}#contact">
+                    <span data-language-ar="ابدأ محادثة" data-language-en="Start a conversation">ابدأ محادثة</span>
+                    <span class="npg-button__arrow" aria-hidden="true">↗</span>
                 </a>
             </div>
         </div>
     </section>
-
-</main>
+</div>
 @endsection
